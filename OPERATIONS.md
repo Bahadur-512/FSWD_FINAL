@@ -1,8 +1,8 @@
-﻿# Palimpsest | Bahadur Ali 241895
+# Palimpsest | Bahadur Ali 241895
 
 ## Clean launch
 
-Open Palimpsest from the extracted ZIP. Alternatively run git clone -b main source.bundle archive from the ZIP root and enter archive. The local tag is ba-241895-v1. Use Node 22.12+ in the 22 series or Node 24. The tested image uses Node 22. Host-side checks ran on Node 26.3.
+Open Palimpsest from the extracted ZIP. Alternatively run git clone -b submission source.bundle archive from the ZIP root and enter archive. The [private GitHub repository](https://github.com/Bahadur-512/FSWD_FINAL) carries the delivery tag ba-241895-v2. The offline bundle tracks the tested source on submission. Use the ZIP root reports for the latest evidence. Use Node 22.12+ in the 22 series or Node 24. The tested image uses Node 22. Host-side checks ran on Node 26.3.
 
     npm ci
     npm run check
@@ -40,7 +40,7 @@ Use a disposable checkout for npm run train. Restart after training. The model f
 Run in a fresh terminal with Docker Compose v2. Keep .env private. The recorded run set EDGE_PORT=18241 in .env because 8080 was occupied. The following commands use the default 8080.
 
     node scripts/setup.cjs
-    docker build --build-arg REVISION=505a077 -t palimpsest:local .
+    docker build --build-arg REVISION=888351f00679cb720279d605b75ca0dd3ec137b0 -t palimpsest:local .
     docker compose -p archive up --no-build -d --wait
     $env:BASE_URL="http://127.0.0.1:8080"
     $env:LAB_PROJECT="archive"
@@ -68,4 +68,8 @@ Import both Postman JSON files in ops. Set local environment values and sign in 
 
 ## Release gate
 
-The local image scan reported 47 high and 2 critical findings. See evidence/scan.json and audit.json. Keep the environment isolated. The CI critical gate should block promotion until the base image and affected packages are remediated and rescanned. The recorded manifest digest is local. No registry deployment is claimed. Staging and archive require separate protected environments, isolated runners and separate RELEASE_DIR settings. Configure the archive approval and ENABLE_RELEASE only after verification. See ops/release.sh.
+The initial scan recorded 47 high and two critical findings. The v2 local image scan and npm audit are in evidence/scan-v2.json and evidence/audit-v2.json. The Dockerfile pins the base, updates Alpine and removes npm and Corepack from the runtime. The workflow scans a saved image before publishing that same artifact to GHCR. Staging pulls the digest on an isolated GitHub runner, verifies both replicas through /health, replays the hearing and tears down its test stack.
+
+The exam environment requires a trusted Linux runner labelled palimpsest, private registry pull access, a protected archive environment with approval, ENABLE_RELEASE=yes and RELEASE_DIR with its own .env on the runner. See ops/release.sh. This protected step was not enabled in the lab. See evidence/release-v2.json for actual run results.
+
+The final lab rollout used a loopback registry on port 18552. After the scan the image was pushed, pulled by manifest digest and deployed on 18242. The registry was stopped after verification. The installed image remains on the host. See evidence/lab-registry.txt, replicas-release.json and network-release.txt. Use the clean build commands above on a new host.

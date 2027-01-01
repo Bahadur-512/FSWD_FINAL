@@ -1,0 +1,29 @@
+[
+  {
+    "url": "https://github.com/Bahadur-512/FSWD_FINAL/actions/runs/53098656123",
+    "job": "164426358351",
+    "failed": [
+      [
+        "Run aquasecurity/trivy-action@master"
+      ]
+    ],
+    "observed": [
+      "2027-01-01T06:11:43.3096720Z ##[error]Process completed with exit code 1."
+    ],
+    "action": "Pin Alpine, update its packages, remove runtime npm, update TypeORM dependencies and scan the saved image."
+  },
+  {
+    "url": "https://github.com/Bahadur-512/FSWD_FINAL/actions/runs/53099078494",
+    "job": "164428497634",
+    "failed": [
+      [
+        "Run repo=\"ghcr.io/${GITHUB_REPOSITORY,,}\""
+      ]
+    ],
+    "observed": [
+      "2027-01-01T06:16:03.8225548Z error from registry: denied",
+      "2027-01-01T06:16:03.8261037Z ##[error]Process completed with exit code 1."
+    ],
+    "action": "Use a project-specific package, an explicit source label and a single-platform image. The registry did not give a specific reason for denial."
+  }
+]

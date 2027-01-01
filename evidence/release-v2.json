@@ -1,0 +1,238 @@
+{
+  "id": 53099447837,
+  "sha": "888351f00679cb720279d605b75ca0dd3ec137b0",
+  "status": "completed",
+  "conclusion": "success",
+  "url": "https://github.com/Bahadur-512/FSWD_FINAL/actions/runs/53099447837",
+  "updated": "2027-01-01T06:21:16Z",
+  "jobs": [
+    {
+      "id": 164428886581,
+      "name": "verify",
+      "status": "completed",
+      "conclusion": "success",
+      "failed": [],
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run check",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run build && node --test --test-reporter=junit tests/*.test.cjs > tests.xml",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node scripts/setup.cjs && docker build --platform linux/amd64 --provenance=false --label \"org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY\" --build-arg REVISION=$GITHUB_SHA -t palimpsest:local . && docker compose up --no-build -d --wait",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run export BASE_URL=http://127.0.0.1:8080",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm audit --audit-level=high --json > audit.json",
+          "conclusion": "success"
+        },
+        {
+          "name": "Scan tested image and reject critical vulnerabilities",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose down",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164429827236,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success",
+      "failed": [],
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker/login-action@v3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run set -euo pipefail",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run docker/login-action@v3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164429926969,
+      "name": "stage",
+      "status": "completed",
+      "conclusion": "success",
+      "failed": [],
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker/login-action@v3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Deploy immutable registry image to isolated staging",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate both replicas and replay a published hearing",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run docker compose down",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run docker/login-action@v3",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 164430362239,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "skipped",
+      "failed": [],
+      "steps": []
+    }
+  ],
+  "repository": "https://github.com/Bahadur-512/FSWD_FINAL",
+  "tag": "ba-241895-v2",
+  "local": "http://127.0.0.1:18242",
+  "initial_failure": [
+    "Run aquasecurity/trivy-action@master"
+  ],
+  "digest": "sha256:63cff90ab1ae313e9d1e5dbb9548452c95dc818765083e683d59b7089f5ff144",
+  "deployments": {
+    "environment": "staging",
+    "sha": "888351f00679cb720279d605b75ca0dd3ec137b0",
+    "id": 9000473395,
+    "created_at": "2027-01-01T06:19:59Z"
+  },
+  "checks": [
+    [
+      "Local tests",
+      "35 unit, 15 integration and 5 browser tests passed"
+    ],
+    [
+      "Local scans",
+      "npm audit clean, no high or critical image findings"
+    ],
+    [
+      "GitHub verification",
+      "success"
+    ],
+    [
+      "Registry publication",
+      "success"
+    ],
+    [
+      "Isolated staging",
+      "success"
+    ],
+    [
+      "Protected exam deployment",
+      "skipped"
+    ]
+  ],
+  "labDigest": "sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96",
+  "deployment": "The local release ran on port 18242. Both replicas reported 888351f. The rehearsal reached Published at version 7 and an independent checker verified four arrangements. GitHub pulled the registry image by digest, verified both replicas, published and replayed the hearing, then removed the temporary staging stack."
+}

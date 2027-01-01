@@ -1,0 +1,52 @@
+[
+    {
+        "ok":  true,
+        "node":  "east",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "west",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "east",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "west",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "east",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "west",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "east",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "west",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "east",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    },
+    {
+        "ok":  true,
+        "node":  "west",
+        "release":  "90d407b1d040ac76499f668cf1e4b71515662662"
+    }
+]
