@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build && node --test --test-reporter=junit tests/*.test.cjs > tests.xml
-      - run: node scripts/setup.cjs && docker build --build-arg REVISION=$GITHUB_SHA -t palimpsest:local . && docker compose up --no-build -d --wait
+      - run: node scripts/setup.cjs && docker build --platform linux/amd64 --provenance=false --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --build-arg REVISION=$GITHUB_SHA -t palimpsest:local . && docker compose up --no-build -d --wait
       - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
       - run: BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
       - run: |
@@ -69,11 +69,14 @@ jobs:
         with: {name: release}
       - id: image
         run: |
-          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          set -euo pipefail
+          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/palimpsest-241895"
           docker load -i release.tar
           docker tag palimpsest:local "$repo:$GITHUB_SHA"
-          docker push "$repo:$GITHUB_SHA"
-          echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
+          docker push --platform linux/amd64 "$repo:$GITHUB_SHA" | tee push.txt
+          digest=$(grep -Eo 'digest: sha256:[a-f0-9]{64}' push.txt | tail -1 | cut -d' ' -f2)
+          test -n "$digest"
+          echo "ref=$repo@$digest" >> "$GITHUB_OUTPUT"
   stage:
     needs: publish
     runs-on: ubuntu-latest
