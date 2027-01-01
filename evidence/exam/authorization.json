@@ -1,0 +1,10 @@
+﻿{
+    "authority":  "Bahadur Ali (request in this session after staging)",
+    "scope":  "Separate loopback examination environment only",
+    "source":  "888351f00679cb720279d605b75ca0dd3ec137b0",
+    "image":  "127.0.0.1:18552/palimpsest@sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96",
+    "recordedUtc":  "2027-01-01T06:29:35.4633239Z",
+    "staging":  "ba241895v2",
+    "examination":  "ba241895exam",
+    "institutionalApproval":  "Not claimed"
+}

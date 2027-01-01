@@ -2,7 +2,7 @@
 
 ## Clean launch
 
-Open Palimpsest from the extracted ZIP. Alternatively run git clone -b submission source.bundle archive from the ZIP root and enter archive. The [private GitHub repository](https://github.com/Bahadur-512/FSWD_FINAL) carries the delivery tag ba-241895-v2. The offline bundle tracks the tested source on submission. Use the ZIP root reports for the latest evidence. Use Node 22.12+ in the 22 series or Node 24. The tested image uses Node 22. Host-side checks ran on Node 26.3.
+Open Palimpsest from the extracted ZIP. Alternatively run git clone -b review/arc4-exam source.bundle archive from the ZIP root and enter archive. The [private GitHub repository](https://github.com/Bahadur-512/FSWD_FINAL) carries the delivery tag ba-241895-v2. The offline bundle includes the ARC-4 verification scripts on review/arc4-exam and the application on submission. Use the ZIP root reports for the latest evidence. Use Node 22.12+ in the 22 series or Node 24. The tested image uses Node 22. Host-side checks ran on Node 26.3.
 
     npm ci
     npm run check
@@ -73,3 +73,21 @@ The initial scan recorded 47 high and two critical findings. The v2 local image 
 The exam environment requires a trusted Linux runner labelled palimpsest, private registry pull access, a protected archive environment with approval, ENABLE_RELEASE=yes and RELEASE_DIR with its own .env on the runner. See ops/release.sh. This protected step was not enabled in the lab. See evidence/release-v2.json for actual run results.
 
 The final lab rollout used a loopback registry on port 18552. After the scan the image was pushed, pulled by manifest digest and deployed on 18242. The registry was stopped after verification. The installed image remains on the host. See evidence/lab-registry.txt, replicas-release.json and network-release.txt. Use the clean build commands above on a new host.
+
+## Local examination promotion
+
+The instructor allows local isolated Compose environments. The running lab uses 18242 for preflight and 18243 for the examination, with monitoring on 19243 and 13243 for the latter. Keep both .env files outside the submission. Use the local URL http://127.0.0.1:18243/#/ledger?folio=hearing to inspect the publication with the role credentials generated in the examination directory.
+
+For a new host, repeat the registry build once using the tested application revision. Push the image to an approved lab registry, then pin IMAGE in each fresh .env to the same repository@sha256 digest. Use a distinct Compose project, new role secrets and a unique database volume per stack. Record the actual approval after staging, before launching the examination instance. Never reuse the recorded approval for another deployment.
+
+The original setup uses project ba241895v2 for staging and ba241895exam for examination. The recorded local exam launch ran from a clean working copy with EDGE_PORT=18243 in .env and the Prometheus and Grafana loopback ports changed from 9090 and 3100 to 19243 and 13243 in compose.yaml. No API or web code was changed. To reproduce in another lab, adapt the ports and project names to your authorized configuration. Set IMAGE to the approved digest, pull it once and use these commands in the exam copy.
+
+    docker compose -p ba241895exam up -d --no-build --pull never --wait
+    docker compose -p ba241895exam exec -T db psql -v ON_ERROR_STOP=1 -U evidence -d evidence -f /docker-entrypoint-initdb.d/02.sql
+    $env:BASE_URL="http://127.0.0.1:18243"
+    node --env-file=.env scripts/field.cjs data/hearing.json hearing
+    node --env-file=.env scripts/integration.cjs
+
+Use a fresh volume for the field command. For the supplied records, run npm ci and npm run build in the extracted Palimpsest folder, followed by node scripts/replay.cjs evidence/exam/hearing.json and node scripts/oracle.cjs evidence/exam/replay.json. The live node ops/check-exam.cjs check expects both original lab stacks. It compares their image digests, distinct volumes, health and archived decisions.
+
+To repeat the browser comparison from Git history, clone the bundle with the command above, install dependencies and launch Ash on port 3219 with folio appeal already published. Run node ops/edge-review.cjs from the clone. It uses Microsoft Edge, free port 18343 and the baseline web client from 444f6bd. The active and original clients read the same Ash API. Results are saved in evidence/exam.

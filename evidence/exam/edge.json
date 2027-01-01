@@ -1,0 +1,26 @@
+{
+  "method": "Automated UI comparison, no human participants",
+  "observed": "2027-01-01T06:31:50.950Z",
+  "result": [
+    {
+      "version": "baseline",
+      "browser": "Edge 159.0.4402.78",
+      "first": "v7 examiner / record L3 no",
+      "explicitPointer": null,
+      "lookup": "Inspect next command by sequence",
+      "revised": "v8 examiner / revise L3 yes Second reading of the archived image.",
+      "verdictAt7": "Conflict",
+      "verdictAt8": "Affirmed"
+    },
+    {
+      "version": "release",
+      "browser": "Edge 159.0.4402.78",
+      "first": "v7 examiner / record L3 no · superseded at v8\nTrace",
+      "explicitPointer": "superseded at v8",
+      "lookup": "Use indicated version",
+      "revised": "v8 examiner / revise L3 yes Second reading of the archived image.\nTrace",
+      "verdictAt7": "Conflict",
+      "verdictAt8": "Affirmed"
+    }
+  ]
+}

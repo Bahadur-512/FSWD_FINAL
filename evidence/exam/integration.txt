@@ -1,0 +1,27 @@
+﻿✔ invalid token (13.2758ms)
+✔ role (14.6367ms)
+✔ payload (16.2052ms)
+✔ extra (6.7346ms)
+✔ stale (7.2964ms)
+✔ failed mutations leave empty journal (5.6027ms)
+✔ race on absent row (66.3665ms)
+read east 1 11.082899999999995
+read east 1 8.510800000000017
+after commit west 2
+✔ warm then commit (56.2222ms)
+✔ same key original response (13.4907ms)
+✔ test payload collision (7.3456ms)
+✔ future cut (9.0442ms)
+✔ version zero (7.0913ms)
+✔ wrong pending (9.1493ms)
+verified [ 'east', 'west' ]
+✔ two servers same publication (96.3758ms)
+✔ published stays immutable (8.302ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 354.5227

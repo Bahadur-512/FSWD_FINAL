@@ -1,0 +1,16 @@
+﻿{
+    "prometheus":  [
+                       {
+                           "replica":  "east:3000",
+                           "health":  "up",
+                           "lastScrape":  "2027-01-01T06:32:48.618962357Z"
+                       },
+                       {
+                           "replica":  "west:3000",
+                           "health":  "up",
+                           "lastScrape":  "2027-01-01T06:32:49.590220297Z"
+                       }
+                   ],
+    "grafanaDatabase":  "ok",
+    "grafanaVersion":  "12.1.0"
+}
