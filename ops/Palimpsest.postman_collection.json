@@ -137,6 +137,48 @@
           }
         ]
       }
+    },
+    {
+      "name": "Check",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/folio/{{folio}}/check",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\": \"{{order}}\"}"
+        }
+      }
+    },
+    {
+      "name": "Decision",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/folio/{{folio}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"key\": \"{{commandKey}}\", \"version\": 1, \"action\": \"authorise\", \"test\": \"T4\"}"
+        }
+      }
     }
   ],
   "variable": [

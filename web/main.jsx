@@ -6,7 +6,14 @@ import React, {
   useContext,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter, Routes, Route, NavLink } from "react-router-dom";
+import {
+  useLocation,
+  useNavigate,
+  HashRouter,
+  Routes,
+  Route,
+  NavLink,
+} from "react-router-dom";
 import { Provider, useSelector, useDispatch } from "react-redux";
 import { configureStore, createSlice } from "@reduxjs/toolkit";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -20,6 +27,12 @@ const api = async (path, body) => {
     },
     body: body ? JSON.stringify(body) : undefined,
   });
+  if (r.status === 401 && path !== "login") {
+    sessionStorage.clear();
+    sessionStorage.expired = "1";
+    location.reload();
+    throw Error("Session expired");
+  }
   const data = await r.json();
   if (!r.ok) throw Error(data.message || r.statusText);
   return data;
@@ -36,22 +49,23 @@ const selection = createSlice({
 const store = configureStore({ reducer: selection.reducer });
 const Folio = createContext(null);
 const pct = (n) => (100 * n).toFixed(1) + "%";
-function useFolio(id) {
+function useFolio(id, at) {
   const [folio, set] = useState(null),
     [error, fail] = useState("");
   const refresh = () =>
-    api("api/folio/" + id)
+    api("api/folio/" + id + at)
       .then((s) => {
-        set(s);
+        set((old) => (old && old.version > s.version ? old : s));
         fail("");
       })
-      .catch((e) => fail(e.message));
+      .catch((e) => fail("Disconnected or rejected / " + e.message));
   useEffect(() => {
     set(null);
     refresh();
+    if (at) return;
     const t = setInterval(refresh, 5000);
     return () => clearInterval(t);
-  }, [id]);
+  }, [id, at]);
   return { folio, error, refresh, set };
 }
 function Login({ enter }) {
@@ -62,6 +76,7 @@ function Login({ enter }) {
     e.preventDefault();
     try {
       const info = await api("login", { name, password });
+      sessionStorage.removeItem("expired");
       sessionStorage.token = info.token;
       sessionStorage.role = info.role;
       enter(info.role);
@@ -74,6 +89,9 @@ function Login({ enter }) {
       <small>ROYAL ARCHIVE / THE TWO DEPOSITIONS</small>
       <h1>Palimpsest</h1>
       <p>One word survives. Which account did it belong to?</p>
+      {sessionStorage.expired && (
+        <p role="alert">Session expired. Sign in again.</p>
+      )}
       <form onSubmit={login}>
         <label>
           Console
@@ -112,14 +130,20 @@ function Finding({ f }) {
         <strong>{f.verdict}</strong>
       </div>
       <div>
-        <small>Reconstructions</small>
-        <strong>{f.total}</strong>
+        <small>Physical / texts</small>
+        <strong>
+          {f.total} / {f.transcriptions}
+        </strong>
       </div>
       <div>
         <small>Denied / affirmed</small>
         <strong>
           {f.negative} / {f.positive}
         </strong>
+      </div>
+      <div>
+        <small>Opposing pairs</small>
+        <strong>{f.pairs}</strong>
       </div>
       <div>
         <small>Weight for denial</small>
@@ -136,9 +160,11 @@ function Witness({ code }) {
       show(null);
       return;
     }
-    run(async () => show(await api(path + "/check", { key: code })));
+    run(async () =>
+      show(await api(path + "/check?at=" + s.version, { key: code })),
+    );
   }, [code, s.version]);
-  if (!item) return null;
+  if (!item?.key) return null;
   return (
     <div className="paper">
       {item.lines.map((text, i) => (
@@ -152,6 +178,11 @@ function Witness({ code }) {
       <details>
         <summary>Seam record / {item.score.toFixed(4)}</summary>
         <p>Disagrees with {item.rejected.join(", ") || "no boxes"}</p>
+        {Object.entries(item.boxes).map(([k, list]) => (
+          <p key={k}>
+            {k} / {list.map(fact).join(", ")}
+          </p>
+        ))}
         <table>
           <thead>
             <tr>
@@ -180,6 +211,164 @@ function Witness({ code }) {
     </div>
   );
 }
+function Board({ code }) {
+  const { s, c, path, run } = useContext(Folio);
+  const [tiles, place] = useState(code.split(/[./]/)),
+    [pick, choose] = useState(null),
+    [msg, note] = useState("");
+  const strip = (x) => c.fragments.find((t) => t.id === x.slice(0, -1));
+  const t = pick === null ? null : strip(tiles[pick]);
+  const n = c.length,
+    key = tiles.slice(0, n).join(".") + "/" + tiles.slice(n).join(".");
+  function select(j) {
+    note("");
+    if (!t || j === pick) return choose(j);
+    const b = strip(tiles[j]);
+    if (
+      !t.slots.includes(j % n) ||
+      !b.slots.includes(pick % n) ||
+      j % n === 0 ||
+      pick % n === 0
+    ) {
+      note(
+        "Slot or Dawn/Dusk anchor would be violated. Select a different destination.",
+      );
+      return;
+    }
+    let next = tiles.slice();
+    [next[j], next[pick]] = [next[pick], next[j]];
+    place(next);
+    choose(null);
+  }
+  return (
+    <section>
+      <h3>Arrange the strips</h3>
+      <p>
+        Select a strip, then its exchange partner. Tab and Enter work
+        throughout.
+      </p>
+      {["Dawn", "Dusk"].map((name, i) => (
+        <div key={name}>
+          <small>{name}</small>
+          <div className="strips">
+            {tiles.slice(i * n, i * n + n).map((x, k) => (
+              <button
+                key={x}
+                aria-pressed={pick === i * n + k}
+                onClick={() => select(i * n + k)}
+              >
+                <b>
+                  {x} ·{" "}
+                  {x.endsWith("-")
+                    ? [...strip(x).marks].reverse().join("")
+                    : strip(x).marks}
+                </b>
+                {strip(x).words}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {t && (
+        <div className="paper">
+          {t.id} · slots {t.slots.join(", ")} · ink {t.ink} · fibres {t.fibres}{" "}
+          · level {t.level}
+          <p>
+            {[...c.cards, ...c.tests]
+              .filter((r) => [r.a, r.b].includes(t.id))
+              .map((r) => (r.box || r.id) + " " + fact(r))
+              .join(" / ")}
+          </p>
+          {t.turn && (
+            <button
+              onClick={() => {
+                place(
+                  tiles.map((x, i) =>
+                    i === pick ? t.id + (x.endsWith("-") ? "+" : "-") : x,
+                  ),
+                );
+                note("");
+              }}
+            >
+              Reverse
+            </button>
+          )}
+          <button onClick={() => choose(null)}>Deselect</button>
+        </div>
+      )}
+      <p>{key}</p>
+      <button
+        onClick={() =>
+          run(async () => {
+            const r = await api(path + "/check?at=" + s.version, { key });
+            note(r.key ? "Admitted" : r.error);
+          })
+        }
+      >
+        Verify strips
+      </button>{" "}
+      <span role="status">{msg}</span>
+    </section>
+  );
+}
+function Proof({ f }) {
+  return (
+    <article>
+      <p>{f.label}</p>
+      {f.proof && (
+        <p>
+          Minimum evidence · {f.proof.ids.join(", ") || "Opening only"} (
+          {f.proof.checked} subsets checked)
+        </p>
+      )}
+      {f.repair && (
+        <p>
+          Minimum withdrawal · {f.repair.ids?.join(", ") || "No modern repair"}{" "}
+          ({f.repair.checked} checked)
+        </p>
+      )}
+      {f.changes.length > 0 && (
+        <details>
+          <summary>
+            Compare opposite readings · {f.changes.length} changed positions
+          </summary>
+          {f.witnesses.map((w) => (
+            <div key={w.key}>
+              <b>{w.denied ? "Denial" : "Affirmation"}</b>
+              <p>
+                {w.key} · {w.score.toFixed(5)}
+              </p>
+              {w.lines.join(" / ")}
+            </div>
+          ))}
+          <p>Changed / {f.changes.join(" · ")}</p>
+          <p>
+            Denial minus affirmation, log contributions /{" "}
+            {f.deltas.map(([k, v]) => k + " " + v.toFixed(4)).join(" · ")}
+          </p>
+        </details>
+      )}
+      {f.total > 0 && (
+        <details>
+          <summary>Ranked readings and constant comparison</summary>
+          {f.candidates.map((r, i) => (
+            <p key={r.key}>
+              {i + 1}. {r.key} / {r.score.toFixed(5)} /{" "}
+              {r.denied ? "Denial" : "Affirmation"}
+            </p>
+          ))}
+          <p>
+            Constant · {pct(f.constant.confidence)} denial · tied at{" "}
+            {f.constant.score.toFixed(4)}
+          </p>
+          {f.constant.top.map((x) => (
+            <p key={x}>{x}</p>
+          ))}
+        </details>
+      )}
+    </article>
+  );
+}
 function Table() {
   const { c, s, run, path } = useContext(Folio);
   const f = s.finding,
@@ -199,6 +388,7 @@ function Table() {
   return (
     <>
       <Finding f={f} />
+      <Proof f={f} />
       <div className="row g-4">
         <section className="col-lg-7">
           <h2>Reading table</h2>
@@ -213,6 +403,7 @@ function Table() {
                   ))}
                 </select>
               </label>
+              <Board key={draft || choices[0]} code={draft || choices[0]} />
               <Witness code={draft || choices[0]} />
               <button
                 onClick={() =>
@@ -238,7 +429,7 @@ function Table() {
             onSubmit={(e) => {
               e.preventDefault();
               run(async () => {
-                const data = await api(path + "/check", {
+                const data = await api(path + "/check?at=" + s.version, {
                   key: e.target.order.value,
                 });
                 report(data?.key ? "Admitted" : "Not admitted");
@@ -259,7 +450,8 @@ function Table() {
             {c.fragments.map((t) => (
               <div key={t.id}>
                 <small>
-                  {t.id} / {t.marks} {t.turn ? "↻" : ""}
+                  slots {t.slots.join(",")} ·{t.id} / {t.marks}{" "}
+                  {t.turn ? "↻" : ""}
                 </small>
                 <span>{t.words}</span>
               </div>
@@ -280,7 +472,8 @@ function Lab() {
   const { s, c, path, role, send, run } = useContext(Folio);
   const [guide, save] = useState(null);
   useEffect(() => {
-    if (s.phase === "Study") run(async () => save(await api(path + "/plan")));
+    if (s.phase === "Study")
+      run(async () => save(await api(path + "/plan?at=" + s.version)));
     else save(null);
   }, [s.version]);
   return (
@@ -308,16 +501,22 @@ function Lab() {
             <div className="paper">
               <h3>Pending · {s.pending}</h3>
               {role === "examiner" &&
-                ["yes", "no", "blank"].map((answer) => (
-                  <button
-                    key={answer}
-                    onClick={() =>
-                      send({ action: "record", test: s.pending, answer })
-                    }
-                  >
-                    Record {answer}
-                  </button>
-                ))}
+                ["yes", "no", "blank"]
+                  .filter(
+                    (x) =>
+                      x !== "blank" ||
+                      !s.readings.some((r) => r.answer === "blank"),
+                  )
+                  .map((answer) => (
+                    <button
+                      key={answer}
+                      onClick={() =>
+                        send({ action: "record", test: s.pending, answer })
+                      }
+                    >
+                      Record {answer}
+                    </button>
+                  ))}
             </div>
           )}
           <table>
@@ -357,7 +556,7 @@ function Lab() {
           </table>
           {role === "examiner" &&
             s.phase === "Study" &&
-            s.readings.length > 0 && (
+            s.readings.some((r) => r.answer !== "blank") && (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
@@ -370,9 +569,11 @@ function Lab() {
               >
                 <h3>Transcript revision</h3>
                 <select aria-label="Reading" name="test">
-                  {s.readings.map((r) => (
-                    <option key={r.test}>{r.test}</option>
-                  ))}
+                  {s.readings
+                    .filter((r) => r.answer !== "blank")
+                    .map((r) => (
+                      <option key={r.test}>{r.test}</option>
+                    ))}
                 </select>
                 <select aria-label="Answer" name="answer">
                   <option>yes</option>
@@ -390,15 +591,31 @@ function Lab() {
         </section>
         <aside className="col-lg-5">
           <h2>Inspection study</h2>
+          <p>Free patches · {s.patches.join(", ") || "none"}</p>
+          <b>
+            {guide?.choices.length
+              ? "Preferred / " + guide.choices[0].id
+              : s.finding.total
+                ? ""
+                : "Planning suspended"}
+          </b>
           {guide && <p>{guide.states} states examined</p>}
           {guide?.choices.map((t) => (
             <details key={t.id}>
               <summary>
-                {t.id} · worst {t.worst} pairs
+                {t.id} · worst {t.worst} pairs · mean {t.mean.toFixed(3)} · cost{" "}
+                {t.cost.toFixed(3)}
               </summary>
               {t.branches.map((b) => (
                 <p key={b.answer}>
-                  {b.answer} / {b.size} readings / {b.pairs} terminal pairs
+                  {b.answer} / {b.size} readings / {b.pairs} terminal pairs ·{" "}
+                  {pct(b.p)} · {b.budget} credits · {b.next.id}
+                  {b.next.branches.map((x) => (
+                    <span className="d-block ps-3" key={x.answer}>
+                      {x.answer} ({pct(x.p)}) · {x.next.id} / {x.budget} credits
+                      / {x.pairs} worst
+                    </span>
+                  ))}
                 </p>
               ))}
             </details>
@@ -409,6 +626,7 @@ function Lab() {
   );
 }
 function Archive() {
+  const navigate = useNavigate();
   const { s, id, path, run } = useContext(Folio);
   const [past, set] = useState(null),
     [events, list] = useState([]),
@@ -422,8 +640,7 @@ function Archive() {
       <h2>Ledger · version {v.version}</h2>
       <button
         onClick={() => {
-          set(null);
-          show(null);
+          navigate("/ledger?folio=" + id);
         }}
       >
         Return to live
@@ -439,6 +656,39 @@ function Archive() {
       </a>
       <button onClick={() => window.print()}>Print finding</button>
       <Finding f={v.finding} />
+      <Proof f={v.finding} />
+      <button onClick={() => navigate("/ledger?folio=" + id + "&at=0")}>
+        Opening v0
+      </button>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          run(async () =>
+            show(
+              await api(
+                path +
+                  "/analysis?at=" +
+                  v.version +
+                  "&allowance=" +
+                  e.target.a.value,
+              ),
+            ),
+          );
+        }}
+      >
+        <label>
+          Temporary box allowance
+          <input
+            type="number"
+            name="a"
+            min="0"
+            max="99"
+            required
+            defaultValue={s.catalogue.allowance}
+          />
+        </label>
+        <button>Compare allowance</button>
+      </form>
       <div className="row g-4">
         <section className="col-md-6">
           <h3>Commands</h3>
@@ -446,16 +696,37 @@ function Archive() {
             <div key={e.seq}>
               <button
                 onClick={() =>
-                  run(async () => {
-                    set(await api(path + "?at=" + e.version));
-                    show(null);
-                  })
+                  navigate("/ledger?folio=" + id + "&at=" + e.version)
                 }
               >
                 v{e.version}
               </button>{" "}
               {e.actor} / {e.command.action} {e.command.test} {e.command.answer}{" "}
-              {e.command.reason}
+              {e.command.reason}{" "}
+              {e.command.action === "record" &&
+                events.find(
+                  (x) =>
+                    x.version > e.version &&
+                    x.command.action === "revise" &&
+                    x.command.test === e.command.test,
+                ) && (
+                  <b>
+                    {" "}
+                    · superseded at v
+                    {
+                      events.find(
+                        (x) =>
+                          x.version > e.version &&
+                          x.command.action === "revise" &&
+                          x.command.test === e.command.test,
+                      ).version
+                    }
+                  </b>
+                )}
+              <details>
+                <summary>Trace</summary>
+                {e.at} · {e.request}
+              </details>
             </div>
           ))}
         </section>
@@ -491,10 +762,15 @@ function Archive() {
   );
 }
 function Desk({ role, logout }) {
-  const [id, open] = useState(localStorage.folio || "citadel"),
-    [c, save] = useState(null),
-    [msg, note] = useState("");
-  const { folio: s, set, error, refresh } = useFolio(id);
+  const navigate = useNavigate(),
+    loc = useLocation(),
+    params = new URLSearchParams(loc.search),
+    id = params.get("folio") || "citadel",
+    at = params.has("at") ? "?at=" + params.get("at") : "";
+  const [msg, note] = useState(""),
+    [retry, remember] = useState(null);
+  const { folio: s, set, error, refresh } = useFolio(id, at),
+    c = s?.catalogue;
   const path = "api/folio/" + id;
   const run = async (fn) => {
     try {
@@ -504,19 +780,25 @@ function Desk({ role, logout }) {
       note(e.message);
     }
   };
-  useEffect(() => {
-    run(async () => save(await api("api/collection")));
-  }, []);
   const send = (body) =>
-    run(async () =>
-      set(
-        await api(path, {
-          ...body,
-          version: s.version,
-          key: crypto.randomUUID(),
-        }),
-      ),
-    );
+    run(async () => {
+      const cmd =
+        body.version === undefined
+          ? { ...body, version: s.version, key: crypto.randomUUID() }
+          : body;
+      remember(cmd);
+      note("Pending confirmation");
+      try {
+        const r = await api(path, cmd);
+        set(r);
+        remember(null);
+        note("Accepted v" + r.version);
+        refresh();
+      } catch (e) {
+        if (!(e instanceof TypeError)) remember(null);
+        throw Error("Rejected or disconnected / " + e.message);
+      }
+    });
   return (
     <main className="container py-4">
       <header>
@@ -524,8 +806,7 @@ function Desk({ role, logout }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            localStorage.folio = e.target.folio.value;
-            open(localStorage.folio);
+            navigate(loc.pathname + "?folio=" + e.target.folio.value);
             store.dispatch(selection.actions.set([]));
           }}
         >
@@ -541,22 +822,35 @@ function Desk({ role, logout }) {
         <button onClick={logout}>Sign out</button>
       </header>
       <nav>
-        <NavLink to="/">Reconstructions</NavLink>
-        <NavLink to="/lab">Inspections</NavLink>
-        <NavLink to="/ledger">Ledger</NavLink>
+        <NavLink to={"/" + loc.search}>Reconstructions</NavLink>
+        <NavLink to={"/lab" + loc.search}>Inspections</NavLink>
+        <NavLink to={"/ledger" + loc.search}>Ledger</NavLink>
       </nav>
       {(msg || error) && (
         <p role="alert">
-          {msg || error}
+          {error || msg}
+          {retry && msg !== "Pending confirmation" && (
+            <button onClick={() => send(retry)}>Retry same key</button>
+          )}
           <button onClick={refresh}>Refresh</button>
         </p>
       )}
       {s && c ? (
-        <Folio.Provider value={{ s, c, path, id, run, send, role }}>
+        <Folio.Provider
+          value={{ s, c, path, id, run, send, role: at ? "reader" : role }}
+        >
           <p>
+            {at && (
+              <button onClick={() => navigate(loc.pathname + "?folio=" + id)}>
+                Historical · return live
+              </button>
+            )}
             {c.name} / {id} / {s.phase} / v{s.version} · {s.budget} credits left
           </p>
-          <Routes key={id}>
+          <small>
+            Catalogue {s.collectionRevision} · model {s.modelRevision}
+          </small>
+          <Routes key={id + s.version}>
             <Route path="/" element={<Table />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/ledger" element={<Archive />} />
@@ -569,9 +863,14 @@ function Desk({ role, logout }) {
   );
 }
 function App() {
+  const loc = useLocation();
+  useEffect(() => {
+    store.dispatch(selection.actions.set([]));
+  }, [loc.search]);
   const [role, enter] = useState(sessionStorage.role);
   return role ? (
     <Desk
+      key={loc.search}
       role={role}
       logout={() => {
         sessionStorage.clear();

@@ -13,6 +13,8 @@ import {
 } from "@nestjs/common";
 import { createClient } from "redis";
 import { Command, State, decide, opening, view } from "./folio";
+import { revision } from "./evidence";
+import { isDeepStrictEqual } from "node:util";
 import { Counter } from "prom-client";
 @Entity()
 export class Folio {
@@ -30,6 +32,7 @@ export class Decision {
   @Column() key!: string;
   @Column("simple-json") command!: Command;
   @Column("simple-json") snapshot!: State;
+  @Column({ default: "legacy" }) request!: string;
   @Column() at!: string;
 }
 const url = process.env.DATABASE_URL;
@@ -72,31 +75,39 @@ export class Ledger {
       .find({ where: { folio: id }, order: { version: "ASC" } });
   }
   async read(id: string, cut?: number) {
-    const k = "folio:" + id;
+    let state =
+      (await db.getRepository(Folio).findOneBy({ id }))?.state ?? opening();
+    if (cut !== undefined) {
+      if (!Number.isInteger(cut) || cut < 0 || cut > state.version)
+        throw new BadRequestException("Unknown version");
+      if (cut !== state.version)
+        state =
+          cut === 0
+            ? opening(state.catalogue, state.model)
+            : (
+                await db
+                  .getRepository(Decision)
+                  .findOneByOrFail({ folio: id, version: cut })
+              ).snapshot;
+    }
+    const k = "v2:" + id + ":" + state.version + ":" + revision(state);
     const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
     if (cached) {
       hits.inc({ result: "hit" });
       return JSON.parse(cached);
     }
     hits.inc({ result: "miss" });
-    let state =
-      (await db.getRepository(Folio).findOneBy({ id }))?.state ?? opening();
-    if (cut !== undefined) {
-      if (!Number.isInteger(cut) || cut < 0 || cut > state.version)
-        throw new BadRequestException("Unknown version");
-      state =
-        (await this.events(id)).filter((e) => e.version <= cut).at(-1)
-          ?.snapshot ?? opening();
-    }
-    const data = view(state);
+    const data = view(state, id);
     if (cache?.isReady)
       await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
     return data;
   }
-  async apply(id: string, c: Command, actor: string) {
+  async apply(id: string, c: Command, actor: string, request = "local") {
+    let accepted = false;
     const run = () =>
       db.transaction(async (manager) => {
         const repo = manager.getRepository(Folio);
+        if (url) await manager.query("SET LOCAL lock_timeout = '4s'");
         if (url)
           await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
             id,
@@ -109,9 +120,12 @@ export class Ledger {
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ folio: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || prev.command.action !== c.action)
+          if (
+            prev.actor !== actor ||
+            !isDeepStrictEqual(prev.command, JSON.parse(JSON.stringify(c)))
+          )
             throw new ConflictException("Key taken");
-          return view(folio.state);
+          return view(prev.snapshot, id);
         }
         folio.state = decide(folio.state, c, actor);
         await repo.save(folio);
@@ -122,9 +136,11 @@ export class Ledger {
           actor,
           command: c,
           snapshot: folio.state,
+          request,
           at: new Date().toISOString(),
         });
-        return view(folio.state);
+        accepted = true;
+        return view(folio.state, id);
       });
     const op = url ? run() : this.tail.then(run);
     if (!url)
@@ -133,8 +149,8 @@ export class Ledger {
         () => {},
       );
     const state = await op;
-    commits.inc({ action: c.action });
-    if (cache?.isReady) await cache.del("folio:" + id).catch(() => null);
+    if (accepted) commits.inc({ action: c.action });
+
     return state;
   }
 }
