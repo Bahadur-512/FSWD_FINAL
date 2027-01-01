@@ -1,4 +1,4 @@
-﻿// Verifies two independent local stacks against the frozen v2 lab image.
+// Verifies two independent local stacks against the frozen v2 lab image.
 const { execFileSync } = require("node:child_process");
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
@@ -44,7 +44,20 @@ async function main() {
     decisions(journal("preflight241895")),
     decisions(journal("hearing")),
   );
-  const result = journal("replay");
+  const replay = (name) =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        ["scripts/replay.cjs", "evidence/exam/" + name + ".json"],
+        { encoding: "utf8" },
+      ),
+    );
+  const result = replay("hearing");
+  assert.deepEqual(result, journal("replay"));
+  const prior = replay("preflight241895");
+  assert.deepEqual(result.finding, prior.finding);
+  assert.equal(result.collectionRevision, prior.collectionRevision);
+  assert.equal(result.modelRevision, prior.modelRevision);
   assert.equal(result.phase, "Published");
   assert.equal(result.version, 7);
   assert.equal(result.finding.total, 4);

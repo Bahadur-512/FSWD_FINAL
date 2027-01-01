@@ -1,4 +1,4 @@
-﻿// Run from the repository root with an Ash service on 3219 and published folio appeal.
+// Run from the repository root with an Ash service on 3219 and published folio appeal.
 const fs = require("node:fs"),
   path = require("node:path"),
   { execFileSync } = require("node:child_process");
@@ -52,13 +52,22 @@ async function main() {
       assert.match(first, /record L3 no/);
       const cue = /superseded at v(\d+)/.exec(first);
       assert.equal(Boolean(cue), !old);
-      const next = cue ? Number(cue[1]) : 8;
+      let next = cue ? Number(cue[1]) : null;
+      if (!next) {
+        for (let n = 8; n <= 10; n++) {
+          if (/revise L3 /.test(await row(n).innerText())) {
+            next = n;
+            break;
+          }
+        }
+      }
+      assert(next, "No matching L3 correction found");
       const revised = await row(next).innerText();
       assert.match(revised, /revise L3 yes/);
       assert.match(revised, /Second reading of the archived image/);
       await btn("v7").click();
       await p.getByText("Conflict", { exact: true }).waitFor();
-      await row(8).scrollIntoViewIfNeeded();
+      await row(next).scrollIntoViewIfNeeded();
       await p.screenshot({
         path: "evidence/exam/" + version + "-v7.png",
         fullPage: true,
