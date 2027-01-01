@@ -1,0 +1,51 @@
+{
+  "checked": "2027-01-01T06:30:45.853Z",
+  "staging": {
+    "name": "ba241895v2",
+    "port": 18242,
+    "images": [
+      "sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96",
+      "sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96"
+    ],
+    "volume": "ba241895v2_pg",
+    "reads": [
+      "east",
+      "east",
+      "west",
+      "west",
+      "east",
+      "east",
+      "west",
+      "west",
+      "east",
+      "east",
+      "west",
+      "west"
+    ]
+  },
+  "exam": {
+    "name": "ba241895exam",
+    "port": 18243,
+    "images": [
+      "sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96",
+      "sha256:82785bc32aacb9cd4865ee12ad7758425d61aaf005de293b3a299162cb2eeb96"
+    ],
+    "volume": "ba241895exam_pg",
+    "reads": [
+      "east",
+      "east",
+      "west",
+      "west",
+      "east",
+      "east",
+      "west",
+      "west",
+      "east",
+      "east",
+      "west",
+      "west"
+    ]
+  },
+  "decisionCount": 7,
+  "verdict": "Affirmed"
+}
