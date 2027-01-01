@@ -45,6 +45,14 @@ export function opening(catalogue = collection, m = model): State {
   };
 }
 export function decide(before: State, c: Command, actor: string) {
+  if (
+    !["open", "authorise", "record", "revise", "submit", "publish"].includes(
+      c.action,
+    ) ||
+    (["record", "revise"].includes(c.action) &&
+      !["yes", "no", "blank"].includes(c.answer || ""))
+  )
+    throw new BadRequestException();
   const required: string[] =
     (
       {

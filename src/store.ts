@@ -107,6 +107,7 @@ export class Ledger {
     const run = () =>
       db.transaction(async (manager) => {
         const repo = manager.getRepository(Folio);
+        if (url) await manager.query("SET LOCAL lock_timeout = '4s'");
         if (url)
           await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
             id,

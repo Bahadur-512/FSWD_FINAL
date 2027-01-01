@@ -70,6 +70,11 @@ class Session {
     } catch {
       throw new UnauthorizedException();
     }
+    if (
+      req.query.at !== undefined &&
+      (typeof req.query.at !== "string" || !/^\d+$/.test(req.query.at))
+    )
+      throw new BadRequestException("Invalid version");
     if (req.params.id && !/^[a-z0-9-]{1,40}$/.test(req.params.id))
       throw new BadRequestException("Invalid folio");
     return true;
@@ -82,7 +87,7 @@ class Public {
     return {
       ok: true,
       node: instance,
-      release: process.env.RELEASE || "local",
+      release: process.env.REVISION || process.env.RELEASE || "local",
     };
   }
   @Get("metrics")
@@ -202,7 +207,7 @@ async function main() {
         JSON.stringify({
           request,
           node: instance,
-          release: process.env.RELEASE || "local",
+          release: process.env.REVISION || process.env.RELEASE || "local",
           method: req.method,
           path: req.path,
           status: res.statusCode,

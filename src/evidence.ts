@@ -316,10 +316,10 @@ function build(collection: Collection, model: any) {
       (!pool.length
         ? "No placement fits all readings. "
         : pairs
-          ? "The word ?not? can qualify either subject. "
+          ? "The word 'not' can qualify either subject. "
           : negative
-            ? "The queen?s sentence denies the order. "
-            : "The queen?s sentence affirms the order. ") +
+            ? "The queen's sentence denies the order. "
+            : "The queen's sentence affirms the order. ") +
       "The depositions cannot establish what the queen actually did.";
 
     const weights = pool.map((w) => Math.exp(w.score - (pool[0]?.score || 0)));
