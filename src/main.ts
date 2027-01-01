@@ -28,11 +28,12 @@ import { Command, Login } from "./folio";
 import {
   collection,
   model,
-  recommend,
+  engine,
   analyse,
   inspect,
   Reading,
 } from "./evidence";
+const instance = process.env.INSTANCE || hostname();
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -78,7 +79,11 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return {
+      ok: true,
+      node: instance,
+      release: process.env.RELEASE || "local",
+    };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")
@@ -109,27 +114,52 @@ class ConsoleApi {
     @Param("id") id: string,
     @Query("at") at?: string,
   ) {
-    return recommend(
-      await this.ledger.read(id, at === undefined ? undefined : Number(at)),
+    const s = await this.ledger.read(
+      id,
+      at === undefined ? undefined : Number(at),
     );
+    return engine(s.catalogue, s.model).recommend(s);
   }
   @Get("folio/:id/analysis") async analysis(
     @Param("id") id: string,
     @Query("at") at?: string,
+    @Query("allowance") allowance?: string,
     @Query("omit") omit?: string,
   ) {
     const s = await this.ledger.read(
       id,
       at === undefined ? undefined : Number(at),
     );
-    return analyse(s.readings.filter((r: Reading) => r.test !== omit));
+    if (allowance !== undefined && !/^\d{1,2}$/.test(allowance))
+      throw new BadRequestException();
+    return engine(
+      allowance === undefined
+        ? s.catalogue
+        : { ...s.catalogue, allowance: Number(allowance) },
+      s.model,
+    ).analyse(s.readings.filter((r: Reading) => r.test !== omit));
   }
   @Post("folio/:id/check") async check(
     @Param("id") id: string,
+    @Query("at") at: string,
     @Body() input: { key: string },
   ) {
-    const s = await this.ledger.read(id);
-    return inspect(input.key, s.readings);
+    if (
+      !input ||
+      typeof input.key !== "string" ||
+      Object.keys(input).length !== 1
+    )
+      throw new BadRequestException();
+    const s = await this.ledger.read(
+      id,
+      at === undefined ? undefined : Number(at),
+    );
+    return (
+      engine(s.catalogue, s.model).inspect(input.key, s.readings) ?? {
+        error:
+          "Check column permissions, seam marks, box allowance and binding readings",
+      }
+    );
   }
   @Get("folio/:id") state(@Param("id") id: string, @Query("at") at?: string) {
     return this.ledger.read(id, at === undefined ? undefined : Number(at));
@@ -142,7 +172,7 @@ class ConsoleApi {
     @Body() c: Command,
     @Req() req: Request & { actor: string },
   ) {
-    return this.ledger.apply(id, c, req.actor);
+    return this.ledger.apply(id, c, req.actor, (req as any).requestId);
   }
 }
 @Module({ controllers: [Public, ConsoleApi], providers: [Session, Ledger] })
@@ -160,8 +190,9 @@ async function main() {
   app.use((req: Request, res: Response, next: NextFunction) => {
     const request = randomUUID(),
       stop = latency.startTimer();
+    (req as any).requestId = request;
     res.setHeader("X-Request-Id", request);
-    res.setHeader("X-Node", hostname());
+    res.setHeader("X-Node", instance);
     res.on("finish", () => {
       const seconds = stop({
         method: req.method,
@@ -170,7 +201,8 @@ async function main() {
       console.log(
         JSON.stringify({
           request,
-          node: hostname(),
+          node: instance,
+          release: process.env.RELEASE || "local",
           method: req.method,
           path: req.path,
           status: res.statusCode,
