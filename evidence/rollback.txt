@@ -1,0 +1,26 @@
+
+  ok node release
+  -- ---- -------
+True east 505a077
+True west local  
+True east 505a077
+True west local  
+True east 505a077
+True west local  
+True east 505a077
+True west local  
+
+
+
+  ok node release
+  -- ---- -------
+True east 505a077
+True west 505a077
+True east 505a077
+True west 505a077
+True east 505a077
+True west 505a077
+True east 505a077
+True west 505a077
+
+

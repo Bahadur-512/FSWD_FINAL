@@ -1,0 +1,5598 @@
+{
+  "all": {
+    "1": {
+      "phase": "Study",
+      "version": 1,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 3,
+      "readings": [],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "N1",
+        "H1",
+        "Q1",
+        "D2"
+      ],
+      "available": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "finding": {
+        "verdict": "Disputed",
+        "label": "Disputed. Both readings survive: A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+ and A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+. The word 'not' can qualify either subject. The depositions cannot establish what the queen actually did.",
+        "proof": null,
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "N+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "I+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": true,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.7511454530236968,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "N",
+                "ink": 95,
+                "fibres": 78,
+                "gap": 2,
+                "p": 0.9657894298407902
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "I",
+                "ink": 95,
+                "fibres": 91,
+                "gap": 1,
+                "p": 0.9796103233063674
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ],
+            "answers": {
+              "L1": "no",
+              "L2": "no",
+              "L3": "yes",
+              "L4": "no"
+            }
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "O+",
+                "H+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "P+",
+                "G+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.9030519871455394,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "no",
+              "L3": "no",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [
+          "Dawn 3 N+ vs I+",
+          "Dawn 4 P+ vs O+",
+          "Dawn 5 G+ vs H+",
+          "Dusk 3 I+ vs N+",
+          "Dusk 4 O+ vs P+",
+          "Dusk 5 H+ vs G+"
+        ],
+        "deltas": [
+          [
+            "D to N",
+            0.1465505890371066
+          ],
+          [
+            "E to I",
+            0.060765810819275894
+          ],
+          [
+            "E to N",
+            -0.03480945006231923
+          ],
+          [
+            "D to I",
+            -0.02060041567222071
+          ]
+        ],
+        "transcriptions": 2,
+        "constant": {
+          "confidence": 0.5,
+          "top": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 2,
+        "positive": 2,
+        "pairs": 4,
+        "total": 4,
+        "confidence": 0.5379037738689358,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530236968,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871455394,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "score": -1.119537264915221,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "L1",
+            "worst": 0,
+            "mean": 0,
+            "cost": 1.4,
+            "branches": [
+              {
+                "answer": "yes",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "STOP",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 0,
+                  "branches": []
+                }
+              },
+              {
+                "answer": "no",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "STOP",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 0,
+                  "branches": []
+                }
+              },
+              {
+                "answer": "blank",
+                "p": 0.2,
+                "size": 4,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L2",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 2,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L3",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L3",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              }
+            ],
+            "price": 1
+          },
+          {
+            "id": "L2",
+            "worst": 0,
+            "mean": 0,
+            "cost": 2.16,
+            "branches": [
+              {
+                "answer": "yes",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1.2,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "blank",
+                      "p": 0.2,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L3",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              },
+              {
+                "answer": "no",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1.2,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "blank",
+                      "p": 0.2,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L3",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              },
+              {
+                "answer": "blank",
+                "p": 0.2,
+                "size": 4,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              }
+            ],
+            "price": 1
+          },
+          {
+            "id": "L3",
+            "worst": 0,
+            "mean": 0,
+            "cost": 2.16,
+            "branches": [
+              {
+                "answer": "yes",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1.2,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "blank",
+                      "p": 0.2,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L2",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              },
+              {
+                "answer": "no",
+                "p": 0.4,
+                "size": 2,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1.2,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.4,
+                      "size": 1,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "blank",
+                      "p": 0.2,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L2",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              },
+              {
+                "answer": "blank",
+                "p": 0.2,
+                "size": 4,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              }
+            ],
+            "price": 1
+          },
+          {
+            "id": "L4",
+            "worst": 1,
+            "mean": 0.12800000000000003,
+            "cost": 2.8,
+            "branches": [
+              {
+                "answer": "no",
+                "p": 0.8,
+                "size": 4,
+                "budget": 2,
+                "pairs": 1,
+                "next": {
+                  "id": "L2",
+                  "worst": 1,
+                  "mean": 0.16000000000000003,
+                  "cost": 1.9999999999999998,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.4,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 1,
+                      "next": {
+                        "id": "L1",
+                        "worst": 1,
+                        "mean": 0.2,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.4,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.4,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "blank",
+                            "p": 0.2,
+                            "size": 2,
+                            "budget": 0,
+                            "pairs": 1,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 1,
+                              "mean": 1,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.4,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 1,
+                      "next": {
+                        "id": "L1",
+                        "worst": 1,
+                        "mean": 0.2,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.4,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.4,
+                            "size": 1,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "blank",
+                            "p": 0.2,
+                            "size": 2,
+                            "budget": 0,
+                            "pairs": 1,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 1,
+                              "mean": 1,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    },
+                    {
+                      "answer": "blank",
+                      "p": 0.2,
+                      "size": 4,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "L1",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 1,
+                        "branches": [
+                          {
+                            "answer": "yes",
+                            "p": 0.5,
+                            "size": 2,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          },
+                          {
+                            "answer": "no",
+                            "p": 0.5,
+                            "size": 2,
+                            "budget": 0,
+                            "pairs": 0,
+                            "next": {
+                              "id": "STOP",
+                              "worst": 0,
+                              "mean": 0,
+                              "cost": 0,
+                              "branches": []
+                            }
+                          }
+                        ],
+                        "price": 1
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              },
+              {
+                "answer": "blank",
+                "p": 0.2,
+                "size": 4,
+                "budget": 2,
+                "pairs": 0,
+                "next": {
+                  "id": "L1",
+                  "worst": 0,
+                  "mean": 0,
+                  "cost": 1,
+                  "branches": [
+                    {
+                      "answer": "yes",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    },
+                    {
+                      "answer": "no",
+                      "p": 0.5,
+                      "size": 2,
+                      "budget": 1,
+                      "pairs": 0,
+                      "next": {
+                        "id": "STOP",
+                        "worst": 0,
+                        "mean": 0,
+                        "cost": 0,
+                        "branches": []
+                      }
+                    }
+                  ],
+                  "price": 1
+                }
+              }
+            ],
+            "price": 1
+          },
+          {
+            "id": "STOP",
+            "worst": 4,
+            "mean": 4,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 99,
+        "ms": 0.2763999999999669
+      }
+    },
+    "2": {
+      "phase": "Pending",
+      "version": 2,
+      "pending": "L1",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 2,
+      "readings": [],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "H1",
+        "Q1",
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Disputed",
+        "label": "Disputed. Both readings survive: A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+ and A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+. The word 'not' can qualify either subject. The depositions cannot establish what the queen actually did.",
+        "proof": null,
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "N+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "I+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": true,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.7511454530236968,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "N",
+                "ink": 95,
+                "fibres": 78,
+                "gap": 2,
+                "p": 0.9657894298407902
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "I",
+                "ink": 95,
+                "fibres": 91,
+                "gap": 1,
+                "p": 0.9796103233063674
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ],
+            "answers": {
+              "L1": "no",
+              "L2": "no",
+              "L3": "yes",
+              "L4": "no"
+            }
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "O+",
+                "H+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "P+",
+                "G+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.9030519871455394,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "no",
+              "L3": "no",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [
+          "Dawn 3 N+ vs I+",
+          "Dawn 4 P+ vs O+",
+          "Dawn 5 G+ vs H+",
+          "Dusk 3 I+ vs N+",
+          "Dusk 4 O+ vs P+",
+          "Dusk 5 H+ vs G+"
+        ],
+        "deltas": [
+          [
+            "D to N",
+            0.1465505890371066
+          ],
+          [
+            "E to I",
+            0.060765810819275894
+          ],
+          [
+            "E to N",
+            -0.03480945006231923
+          ],
+          [
+            "D to I",
+            -0.02060041567222071
+          ]
+        ],
+        "transcriptions": 2,
+        "constant": {
+          "confidence": 0.5,
+          "top": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 2,
+        "positive": 2,
+        "pairs": 4,
+        "total": 4,
+        "confidence": 0.5379037738689358,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "score": -0.7511454530236968,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871455394,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "score": -1.119537264915221,
+            "denied": true,
+            "lines": [
+              "At dawn, the queen did not order the gates opened.",
+              "At dusk, the warden did indeed order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ],
+        "contrast": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      },
+      "plan": {
+        "choices": [],
+        "states": 0,
+        "ms": 0.007699999999999818
+      }
+    },
+    "3": {
+      "phase": "Study",
+      "version": 3,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 2,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "H1",
+        "Q1",
+        "D2"
+      ],
+      "available": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "O+",
+                "H+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "P+",
+                "G+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.9030519871455394,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "no",
+              "L3": "no",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 2,
+        "pairs": 0,
+        "total": 2,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871455394,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "STOP",
+            "worst": 0,
+            "mean": 0,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "ms": 0.03419999999994161
+      }
+    },
+    "4": {
+      "phase": "Pending",
+      "version": 4,
+      "pending": "L2",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 1,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "Q1",
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "O+",
+                "H+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "P+",
+                "G+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -0.9030519871455394,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "O",
+                "ink": 87,
+                "fibres": 90,
+                "gap": 1,
+                "p": 0.9711935882359677
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "P",
+                "ink": 88,
+                "fibres": 92,
+                "gap": 6,
+                "p": 0.9595610158104516
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "no",
+              "L3": "no",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 2,
+        "pairs": 0,
+        "total": 2,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+            "score": -0.9030519871455394,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          },
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [],
+        "states": 0,
+        "ms": 0.0026000000000294676
+      }
+    },
+    "5": {
+      "phase": "Study",
+      "version": 5,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 1,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "Q1",
+        "D2"
+      ],
+      "available": [
+        "L3",
+        "L4"
+      ],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -1.2714437990370637,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "P",
+                "ink": 67,
+                "fibres": 56,
+                "gap": 10,
+                "p": 0.6770663216254672
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "O",
+                "ink": 92,
+                "fibres": 74,
+                "gap": 3,
+                "p": 0.9522624495182643
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "yes",
+              "L3": "yes",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "STOP",
+            "worst": 0,
+            "mean": 0,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "ms": 0.01269999999999527
+      }
+    },
+    "6": {
+      "phase": "Pending",
+      "version": 6,
+      "pending": "L3",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -1.2714437990370637,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "P",
+                "ink": 67,
+                "fibres": 56,
+                "gap": 10,
+                "p": 0.6770663216254672
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "O",
+                "ink": 92,
+                "fibres": 74,
+                "gap": 3,
+                "p": 0.9522624495182643
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "yes",
+              "L3": "yes",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [],
+        "states": 0,
+        "ms": 0.0017000000000280124
+      }
+    },
+    "7": {
+      "phase": "Study",
+      "version": 7,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "no",
+          "revision": 1
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Conflict",
+        "label": "Conflict. Evidence: L1 yes, L2 yes, L3 no. No placement fits all readings. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "checked": 8
+        },
+        "repair": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "witnesses": [],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 0,
+        "constant": {
+          "confidence": null,
+          "top": [],
+          "score": null
+        },
+        "negative": 0,
+        "positive": 0,
+        "pairs": 0,
+        "total": 0,
+        "confidence": null,
+        "candidates": []
+      },
+      "plan": {
+        "choices": [],
+        "states": 0,
+        "ms": 0.002300000000104774
+      }
+    },
+    "8": {
+      "phase": "Study",
+      "version": 8,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -1.2714437990370637,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "P",
+                "ink": 67,
+                "fibres": 56,
+                "gap": 10,
+                "p": 0.6770663216254672
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "O",
+                "ink": 92,
+                "fibres": 74,
+                "gap": 3,
+                "p": 0.9522624495182643
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "yes",
+              "L3": "yes",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "STOP",
+            "worst": 0,
+            "mean": 0,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "ms": 0.008699999999976171
+      }
+    },
+    "9": {
+      "phase": "Review",
+      "version": 9,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -1.2714437990370637,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "P",
+                "ink": 67,
+                "fibres": 56,
+                "gap": 10,
+                "p": 0.6770663216254672
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "O",
+                "ink": 92,
+                "fibres": 74,
+                "gap": 3,
+                "p": 0.9522624495182643
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "yes",
+              "L3": "yes",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "STOP",
+            "worst": 0,
+            "mean": 0,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "ms": 0.006799999999998363
+      }
+    },
+    "10": {
+      "phase": "Published",
+      "version": 10,
+      "pending": "",
+      "catalogue": {
+        "name": "The Ash Copy",
+        "length": 6,
+        "budget": 3,
+        "allowance": 0,
+        "fragments": [
+          {
+            "id": "A",
+            "words": "At dawn,",
+            "slots": [
+              0
+            ],
+            "marks": "^a",
+            "ink": 12,
+            "fibres": 21,
+            "level": 2,
+            "turn": false
+          },
+          {
+            "id": "B",
+            "words": "At dusk,",
+            "slots": [
+              0
+            ],
+            "marks": "^b",
+            "ink": 71,
+            "fibres": 79,
+            "level": 17,
+            "turn": false
+          },
+          {
+            "id": "Q",
+            "words": "the queen",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 20,
+            "fibres": 28,
+            "level": 3,
+            "turn": false
+          },
+          {
+            "id": "W",
+            "words": "the warden",
+            "slots": [
+              1
+            ],
+            "marks": "?x",
+            "ink": 74,
+            "fibres": 56,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "D",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 36,
+            "fibres": 18,
+            "level": 9,
+            "turn": false
+          },
+          {
+            "id": "E",
+            "words": "did",
+            "slots": [
+              2
+            ],
+            "marks": "x?",
+            "ink": 57,
+            "fibres": 41,
+            "level": 12,
+            "turn": false
+          },
+          {
+            "id": "N",
+            "words": "not",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 52,
+            "fibres": 63,
+            "level": 14,
+            "turn": false
+          },
+          {
+            "id": "I",
+            "words": "indeed",
+            "slots": [
+              3
+            ],
+            "marks": "?z",
+            "ink": 31,
+            "fibres": 27,
+            "level": 10,
+            "turn": false
+          },
+          {
+            "id": "O",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 44,
+            "fibres": 37,
+            "level": 11,
+            "turn": false
+          },
+          {
+            "id": "P",
+            "words": "order",
+            "slots": [
+              4
+            ],
+            "marks": "z?",
+            "ink": 64,
+            "fibres": 71,
+            "level": 20,
+            "turn": false
+          },
+          {
+            "id": "G",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "r$",
+            "ink": 63,
+            "fibres": 59,
+            "level": 16,
+            "turn": false
+          },
+          {
+            "id": "H",
+            "words": "the gates opened.",
+            "slots": [
+              5
+            ],
+            "marks": "s$",
+            "ink": 17,
+            "fibres": 26,
+            "level": 6,
+            "turn": false
+          }
+        ],
+        "cards": [
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "upper",
+            "a": "Q",
+            "b": ""
+          },
+          {
+            "box": "Salt",
+            "yes": true,
+            "kind": "same",
+            "a": "G",
+            "b": "P"
+          },
+          {
+            "box": "Salt",
+            "yes": false,
+            "kind": "upper",
+            "a": "D",
+            "b": ""
+          }
+        ],
+        "tests": [
+          {
+            "id": "L1",
+            "cost": 1,
+            "patches": [
+              "N1"
+            ],
+            "kind": "upper",
+            "a": "I",
+            "b": ""
+          },
+          {
+            "id": "L2",
+            "cost": 1,
+            "patches": [
+              "H1"
+            ],
+            "kind": "same",
+            "a": "N",
+            "b": "H"
+          },
+          {
+            "id": "L3",
+            "cost": 1,
+            "patches": [
+              "Q1"
+            ],
+            "kind": "same",
+            "a": "Q",
+            "b": "G"
+          },
+          {
+            "id": "L4",
+            "cost": 1,
+            "patches": [
+              "D2"
+            ],
+            "kind": "turned",
+            "a": "D",
+            "b": ""
+          }
+        ]
+      },
+      "model": {
+        "version": "logit-2",
+        "command": "npm run train",
+        "input": "data/archive.json",
+        "seed": 9377,
+        "order": [
+          "bias",
+          "ink/100",
+          "fibres/100",
+          "gap/25"
+        ],
+        "epochs": 160,
+        "step": 0.025,
+        "batches": [
+          1,
+          75
+        ],
+        "constant": 0.4362962962962963,
+        "w": [
+          -2.9197791554189574,
+          4.004478146755361,
+          3.3840057906993364,
+          -2.2948554640453165
+        ],
+        "developmentBrier": 0.18463799526430325,
+        "trainingRows": 1350
+      },
+      "budget": 0,
+      "readings": [
+        {
+          "test": "L1",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L2",
+          "answer": "yes",
+          "revision": 1
+        },
+        {
+          "test": "L3",
+          "answer": "yes",
+          "revision": 2
+        }
+      ],
+      "id": "appeal",
+      "collectionRevision": "0eba834c6de545a9",
+      "modelRevision": "logit-2-1fd152a3d54e09d8",
+      "patches": [
+        "D2"
+      ],
+      "available": [],
+      "finding": {
+        "verdict": "Affirmed",
+        "label": "Affirmed. Evidence: L1 yes. The queen's sentence affirms the order. The depositions cannot establish what the queen actually did.",
+        "proof": {
+          "ids": [
+            "L1"
+          ],
+          "checked": 2
+        },
+        "repair": null,
+        "witnesses": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "names": [
+              [
+                "A+",
+                "Q+",
+                "E+",
+                "I+",
+                "P+",
+                "G+"
+              ],
+              [
+                "B+",
+                "W+",
+                "D+",
+                "N+",
+                "O+",
+                "H+"
+              ]
+            ],
+            "denied": false,
+            "rejected": [],
+            "boxes": {},
+            "score": -1.2714437990370637,
+            "seams": [
+              {
+                "from": "A",
+                "to": "Q",
+                "ink": 92,
+                "fibres": 93,
+                "gap": 1,
+                "p": 0.9785358202602311
+              },
+              {
+                "from": "Q",
+                "to": "E",
+                "ink": 63,
+                "fibres": 87,
+                "gap": 9,
+                "p": 0.8482549137870655
+              },
+              {
+                "from": "E",
+                "to": "I",
+                "ink": 74,
+                "fibres": 86,
+                "gap": 2,
+                "p": 0.9410435962012773
+              },
+              {
+                "from": "I",
+                "to": "P",
+                "ink": 67,
+                "fibres": 56,
+                "gap": 10,
+                "p": 0.6770663216254672
+              },
+              {
+                "from": "P",
+                "to": "G",
+                "ink": 99,
+                "fibres": 88,
+                "gap": 4,
+                "p": 0.9748003464668707
+              },
+              {
+                "from": "B",
+                "to": "W",
+                "ink": 97,
+                "fibres": 77,
+                "gap": 1,
+                "p": 0.970068489465822
+              },
+              {
+                "from": "W",
+                "to": "D",
+                "ink": 62,
+                "fibres": 62,
+                "gap": 7,
+                "p": 0.7346844774620502
+              },
+              {
+                "from": "D",
+                "to": "N",
+                "ink": 84,
+                "fibres": 55,
+                "gap": 5,
+                "p": 0.863682038386866
+              },
+              {
+                "from": "N",
+                "to": "O",
+                "ink": 92,
+                "fibres": 74,
+                "gap": 3,
+                "p": 0.9522624495182643
+              },
+              {
+                "from": "O",
+                "to": "H",
+                "ink": 73,
+                "fibres": 89,
+                "gap": 5,
+                "p": 0.927994543538274
+              }
+            ],
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ],
+            "answers": {
+              "L1": "yes",
+              "L2": "yes",
+              "L3": "yes",
+              "L4": "no"
+            }
+          }
+        ],
+        "changes": [],
+        "deltas": [],
+        "transcriptions": 1,
+        "constant": {
+          "confidence": 0,
+          "top": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "score": -8.294336877808885
+        },
+        "negative": 0,
+        "positive": 1,
+        "pairs": 0,
+        "total": 1,
+        "confidence": 0,
+        "candidates": [
+          {
+            "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+            "score": -1.2714437990370637,
+            "denied": false,
+            "lines": [
+              "At dawn, the queen did indeed order the gates opened.",
+              "At dusk, the warden did not order the gates opened."
+            ]
+          }
+        ]
+      },
+      "plan": {
+        "choices": [
+          {
+            "id": "STOP",
+            "worst": 0,
+            "mean": 0,
+            "cost": 0,
+            "branches": []
+          }
+        ],
+        "states": 1,
+        "ms": 0.006200000000035288
+      }
+    }
+  },
+  "cheap": {
+    "id": "L1",
+    "worst": 0,
+    "mean": 0,
+    "cost": 1.4,
+    "branches": [
+      {
+        "answer": "yes",
+        "p": 0.4,
+        "size": 2,
+        "budget": 2,
+        "pairs": 0,
+        "next": {
+          "id": "STOP",
+          "worst": 0,
+          "mean": 0,
+          "cost": 0,
+          "branches": []
+        }
+      },
+      {
+        "answer": "no",
+        "p": 0.4,
+        "size": 2,
+        "budget": 2,
+        "pairs": 0,
+        "next": {
+          "id": "STOP",
+          "worst": 0,
+          "mean": 0,
+          "cost": 0,
+          "branches": []
+        }
+      },
+      {
+        "answer": "blank",
+        "p": 0.2,
+        "size": 4,
+        "budget": 2,
+        "pairs": 0,
+        "next": {
+          "id": "L2",
+          "worst": 0,
+          "mean": 0,
+          "cost": 2,
+          "branches": [
+            {
+              "answer": "yes",
+              "p": 0.5,
+              "size": 2,
+              "budget": 1,
+              "pairs": 0,
+              "next": {
+                "id": "L3",
+                "worst": 0,
+                "mean": 0,
+                "cost": 1,
+                "branches": [
+                  {
+                    "answer": "yes",
+                    "p": 0.5,
+                    "size": 1,
+                    "budget": 0,
+                    "pairs": 0,
+                    "next": {
+                      "id": "STOP",
+                      "worst": 0,
+                      "mean": 0,
+                      "cost": 0,
+                      "branches": []
+                    }
+                  },
+                  {
+                    "answer": "no",
+                    "p": 0.5,
+                    "size": 1,
+                    "budget": 0,
+                    "pairs": 0,
+                    "next": {
+                      "id": "STOP",
+                      "worst": 0,
+                      "mean": 0,
+                      "cost": 0,
+                      "branches": []
+                    }
+                  }
+                ],
+                "price": 1
+              }
+            },
+            {
+              "answer": "no",
+              "p": 0.5,
+              "size": 2,
+              "budget": 1,
+              "pairs": 0,
+              "next": {
+                "id": "L3",
+                "worst": 0,
+                "mean": 0,
+                "cost": 1,
+                "branches": [
+                  {
+                    "answer": "yes",
+                    "p": 0.5,
+                    "size": 1,
+                    "budget": 0,
+                    "pairs": 0,
+                    "next": {
+                      "id": "STOP",
+                      "worst": 0,
+                      "mean": 0,
+                      "cost": 0,
+                      "branches": []
+                    }
+                  },
+                  {
+                    "answer": "no",
+                    "p": 0.5,
+                    "size": 1,
+                    "budget": 0,
+                    "pairs": 0,
+                    "next": {
+                      "id": "STOP",
+                      "worst": 0,
+                      "mean": 0,
+                      "cost": 0,
+                      "branches": []
+                    }
+                  }
+                ],
+                "price": 1
+              }
+            }
+          ],
+          "price": 1
+        }
+      }
+    ],
+    "price": 1
+  },
+  "independent": {
+    "rows": [
+      [
+        "L1",
+        0,
+        0,
+        1.4
+      ],
+      [
+        "L2",
+        0,
+        0,
+        2.16
+      ],
+      [
+        "L3",
+        0,
+        0,
+        2.16
+      ],
+      [
+        "L4",
+        1,
+        0.12800000000000003,
+        2.8
+      ],
+      [
+        "STOP",
+        4,
+        4,
+        0
+      ]
+    ],
+    "calls": 226,
+    "ms": 1.211500000000001
+  },
+  "blanks": []
+}

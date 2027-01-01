@@ -1,0 +1,75 @@
+
+Hash                                                            
+----                                                            
+EFBAEA57F0B7926E873A6DEB29C615D59CD297FFDE2BE4BDEA4EF5BDB23DE7E9
+EFBAEA57F0B7926E873A6DEB29C615D59CD297FFDE2BE4BDEA4EF5BDB23DE7E9
+
+
+ count 
+-------
+   214
+(1 row)
+
+  folio  | version |               request                
+---------+---------+--------------------------------------
+ hearing |       1 | 62c5bf54-6a0d-4e20-a7a7-57b0671f57df
+ hearing |       2 | 2431d97d-cfd4-4e03-ad28-1da315309654
+ hearing |       3 | f492afd3-02d3-44fe-9f98-43de79a74061
+ hearing |       4 | ee407e18-a331-4193-ac67-16e7a8ee5876
+ hearing |       5 | 2d77db5d-3d9a-454c-8c25-2aa02a56aca0
+ hearing |       6 | 806c045b-18fe-4c05-bbf3-299898af17d7
+ hearing |       7 | 86c55629-fad3-41b3-b29d-78c94296abd7
+(7 rows)
+
+ALTER TABLE
+ count 
+-------
+   214
+(1 row)
+
+ALTER TABLE
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+INSERT 0 0
+ count 
+-------
+   214
+(1 row)
+
+BEGIN
+INSERT 0 1000
+INSERT 0 100000
+ANALYZE
+                                                             QUERY PLAN                                                              
+-------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using decision_folio_version_key on decision  (cost=0.42..8.44 rows=1 width=5) (actual time=0.021..0.022 rows=1 loops=1)
+   Index Cond: (((folio)::text = 'bulk555'::text) AND (version = 65))
+   Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=40
+ Planning Time: 0.321 ms
+ Execution Time: 0.046 ms
+(7 rows)
+
+ROLLBACK
+SET
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+docker : ERROR:  canceling statement due to lock timeout
+At line:23 char:1
++ docker exec $db psql -U evidence -d evidence -c "SET lock_timeout='50 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR:  canceli...to lock timeout:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Hash                                                            
+----                                                            
+EFBAEA57F0B7926E873A6DEB29C615D59CD297FFDE2BE4BDEA4EF5BDB23DE7E9
+
+

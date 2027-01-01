@@ -1,0 +1,5 @@
+PASS curator open and authorise
+PASS mobile examiner recorded T4
+PASS historian publication
+PASS historical strips, check and logout
+PASS locate superseded transcript

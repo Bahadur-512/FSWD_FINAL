@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="edge" time="0.001294" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="different colours" time="0.000202" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="unknown" time="0.000110" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="range" time="0.000129" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="opening account" time="0.000266" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="start" time="0.000367" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="inspection catalogue" time="0.000245" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="inspect" time="0.000864" classname="test" file="tests\archive.test.cjs"/>
+	<testcase name="unknown cannot join margin" time="0.001816" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="before requires same row" time="0.000271" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="physical vs text" time="0.002479" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="T4 alone leaves four of each" time="0.000429" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="Flood minimum" time="0.000435" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="Ash inconsistency and repair" time="0.007016" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="zero evidence needed when fixed" time="0.005069" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="invalid credits" time="0.000323" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="duplicate strips" time="0.000215" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="optimal opening" time="0.011769" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="shared patch blocked after blank" time="0.000970" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="one blank only in plan" time="0.000673" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="settled stop" time="0.000135" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="wrong role" time="0.000639" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="wrong payload" time="0.000152" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="stale decision" time="0.000145" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="invalid revision blank" time="0.000469" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="invalid revision yes" time="0.000203" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="independent Ash plan" time="0.004420" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 17" time="0.003111" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 18" time="0.002308" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 19" time="0.000888" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 20" time="0.001185" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 21" time="0.002031" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 22" time="0.000471" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 23" time="0.000440" classname="test" file="tests\logic.test.cjs"/>
+	<testcase name="four columns seed 24" time="0.000616" classname="test" file="tests\logic.test.cjs"/>
+	<!-- tests 35 -->
+	<!-- suites 0 -->
+	<!-- pass 35 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1023.4061 -->
+</testsuites>
