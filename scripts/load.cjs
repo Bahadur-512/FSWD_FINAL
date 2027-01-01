@@ -1,4 +1,4 @@
-﻿const fs = require("node:fs"),
+const fs = require("node:fs"),
   { execFileSync } = require("node:child_process"),
   { login, request } = require("./rehearsal.cjs");
 const base = process.env.BASE_URL || "http://127.0.0.1:3000",

@@ -11,3 +11,10 @@ exports/
 
 evidence
 *.bundle
+
+*.zip
+*.docx
+*.pdf
+*.tar
+*.xml
+MANIFEST.sha256

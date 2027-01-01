@@ -1,4 +1,4 @@
-﻿const { chromium } = require("playwright"),
+const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 const base = process.env.BASE_URL || "http://127.0.0.1:3000",
   id = "desk-" + Date.now();

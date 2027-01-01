@@ -1,4 +1,4 @@
-﻿const { engine } = require("../dist/evidence"),
+const { engine } = require("../dist/evidence"),
   { view, opening } = require("../dist/folio"),
   { tree, verify } = require("./oracle.cjs"),
   fs = require("node:fs"),

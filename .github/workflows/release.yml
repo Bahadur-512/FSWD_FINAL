@@ -1,5 +1,17 @@
 name: Archive
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main, feature/archive]
+    paths-ignore:
+      - 'evidence/**'
+      - '*.pdf'
+      - '*.docx'
+      - '*.zip'
+      - '*.bundle'
+      - '*.md'
+      - 'MANIFEST.sha256'
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -21,14 +33,12 @@ jobs:
           node --env-file=.env scripts/integration.cjs
           mkdir -p evidence
           node --env-file=.env scripts/browser.cjs
-      - run: npm audit --audit-level=critical --json > audit.json
-      - uses: aquasecurity/trivy-action@master
-        with:
-          image-ref: palimpsest:local
-          format: json
-          output: scan.json
-          severity: CRITICAL
-          exit-code: '1'
+      - run: npm audit --audit-level=high --json > audit.json
+      - name: Scan tested image and reject critical vulnerabilities
+        timeout-minutes: 8
+        run: |
+          docker save -o release.tar palimpsest:local
+          docker run --rm -v "$PWD/release.tar:/image.tar:ro" aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 image --scanners vuln --input /image.tar --format json --exit-code 1 --severity CRITICAL > scan.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -37,7 +47,6 @@ jobs:
             tests.xml
             audit.json
             scan.json
-      - run: docker save -o release.tar palimpsest:local
       - uses: actions/upload-artifact@v4
         with: {name: release, path: release.tar}
       - if: always()
@@ -66,19 +75,51 @@ jobs:
           docker push "$repo:$GITHUB_SHA"
           echo "ref=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$GITHUB_SHA")" >> "$GITHUB_OUTPUT"
   stage:
-    if: vars.ENABLE_RELEASE == 'yes'
     needs: publish
-    runs-on: [self-hosted, palimpsest]
+    runs-on: ubuntu-latest
     environment: staging
-    concurrency: palimpsest-stage
+    permissions: {contents: read, packages: read}
+    env:
+      IMAGE: ${{ needs.publish.outputs.image }}
+      BASE_URL: http://127.0.0.1:8080
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - run: bash ops/release.sh
-        env:
-          IMAGE: ${{ needs.publish.outputs.image }}
-          RELEASE_DIR: ${{ vars.RELEASE_DIR }}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Deploy immutable registry image to isolated staging
+        run: |
+          set -euo pipefail
+          test -n "$IMAGE"
+          docker pull "$IMAGE"
+          node scripts/setup.cjs
+          docker compose up -d --no-build --wait --wait-timeout 200
+          docker compose exec -T db psql -v ON_ERROR_STOP=1 -U evidence -d evidence < ops/002.sql
+          docker compose ps
+      - name: Validate both replicas and replay a published hearing
+        run: |
+          set -euo pipefail
+          for i in {1..12}; do curl -fsS "$BASE_URL/health"; echo; done > replicas.jsonl
+          node -e 'const a=require("fs").readFileSync("replicas.jsonl","utf8").trim().split("\n").map(x=>JSON.parse(x));if(a.some(x=>!x.ok||x.release!==process.env.GITHUB_SHA)||new Set(a.map(x=>x.node)).size!==2)throw Error("Replica mismatch")'
+          node --env-file=.env scripts/field.cjs data/hearing.json hearing
+          npm ci
+          npm run build
+          node scripts/replay.cjs exports/hearing.json > published.json
+          node scripts/oracle.cjs published.json
+          node --env-file=.env scripts/integration.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-proof
+          path: |
+            replicas.jsonl
+            published.json
+            exports/hearing.json
+      - if: always()
+        run: docker compose down
   deploy:
     if: vars.ENABLE_RELEASE == 'yes'
     needs: [publish, stage]

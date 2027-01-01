@@ -1,4 +1,4 @@
-﻿const { login } = require("./rehearsal.cjs"),
+const { login } = require("./rehearsal.cjs"),
   { test } = require("node:test"),
   a = require("node:assert/strict");
 const base = process.env.BASE_URL || "http://127.0.0.1:3000",
